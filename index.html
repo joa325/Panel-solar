@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EducaSolar - Paneles Solares</title>
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="hero">
+        <div class="container">
+            <h1>EducaSolar</h1>
+            <p class="slogan">"Energía inagotable para una educación imparable."</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>Nuestra Propuesta</h2>
+            <p>Proponer el diseño y la instalación de un sistema de energía solar Fotovoltaica en el Instituto Cecilio Acosta .</p>
+        </section>
+
+        <section class="card">
+            <h2>¿Cómo se Implementaría?</h2>
+            <ol>
+                <li><strong>Diagnóstico y selección de áreas:</strong> Evaluación del consumo en kWh y análisis digital de techos para evitar sombras y maximizar el sol.</li>
+                <li><strong>Diseño y planos:</strong> Creación de los diagramas de distribución y cálculo de los paneles solares e inversores necesarios según el sol de la zona.</li>
+                <li><strong>Montaje e instalación:</strong> Anclaje seguro de las estructuras en el techo, colocación de paneles y conexión del cableado al inversor.</li>
+                <li><strong>Puesta en marcha:</strong> Pruebas eléctricas, conexión del sistema a las áreas criticas (Laboratorio) y activación del software de monitoreo.</li>
+            </ol>
+        </section>
+
+        <section class="card solucion-box">
+            <h2>Posibles Soluciones</h2>
+            <p>Frente a los cortes de luz, la solución es instalar paneles solares por fases en las áreas críticas (Laboratorio), usando un sistema híbrido conectado a la red como respaldo y aprovechando la instalación como espacio de aprendizaje práctico.</p>
+            
+            <div class="simulador">
+                <h3>Calcula tu Solución</h3>
+                <label for="consumo">Tu consumo mensual aproximado (kWh):</label>
+                <input type="number" id="consumo" placeholder="Ej. 350">
+                <button onclick="calcularPaneles()">Calcular Paneles</button>
+                <p id="resultado-simulacion"></p>
+            </div>
+        </section>
+
+        <div style="text-align: center; margin: 30px 0;">
+            <button id="btn-abrir-popup" class="btn-popup">Más información sobre Tecnología Solar</button>
+        </div>
+
+        <section class="grid-2">
+            <div class="card bg-verde">
+                <h2>¿Qué Resultados Tendría?</h2>
+                <ul>
+                    <li>Garantía de continuidad educativa.</li>
+                    <li>Reducción del impacto ambiental.</li>
+                    <li>Ahorro económico a mediano plazo.</li>
+                </ul>
+            </div>
+
+            <div class="card bg-azul">
+                <h2>Importancia</h2>
+                <p>Radica al alcanzar la autonomía energética para evitar que los cortes de luz interrumpan las clases, garantizando la calidad educativa se reduce el impacto ambiental y se enseña sostenibilidad con el ejemplo práctico.</p>
+            </div>
+        </section>
+    </main>
+
+    <div id="mi-popup" class="popup-overlay">
+        <div class="popup-contenido">
+            <span id="btn-cerrar-popup" class="cerrar">&times;</span>
+            
+            <h2>¿Cómo funcionan las Células Fotovoltaicas?</h2>
+            
+            <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=600&q=80" alt="Celda solar en detalle" class="popup-img">
+            
+            <p>Los paneles solares están compuestos por células de silicio que absorben los fotones de la luz solar. Este proceso genera un campo eléctrico que produce corriente continua, la cual luego se transforma en corriente alterna para tu hogar mediante un inversor.</p>
+            
+            <a href="https://www.iea.org/topics/solar-pv" target="_blank" class="enlace-solar">
+                Leer informe global sobre Energía Solar (Agencia Internacional de Energía) &rarr;
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 EcoEnergía. Impulsando un planeta más verde.</p>
+    </footer>
+
+   <script src="style.css"></script>
+
+
+
+    <script>
+        // Buscamos el botón por su ID
+        const botonSolar = document.getElementById('btn-abrir-popup');
+        const popup = document.getElementById('mi-popup');
+
+        // Le programamos la alerta al hacer clic
+        botonSolar.addEventListener('click', () => {
+            alert("¡Hola! Estás por descubrir cómo funciona la tecnología solar fotovoltaica.");
+            
+            // Si el popup existe, también lo muestra
+            if (popup) {
+                popup.style.display = 'flex';
+            }
+        });
+
+        // Lógica para cerrar el popup si presionan la X
+        const btnCerrar = document.getElementById('btn-cerrar-popup');
+        if (btnCerrar) {
+            btnCerrar.addEventListener('click', () => {
+                popup.style.display = 'none';
+            });
+        }
+    </script>
+    <script>
+function calcularPaneles() {
+    // 1. Obtener el valor que ingresó el usuario
+    let consumoMensual = document.getElementById("consumo").value;
+    
+    // Validar que el usuario haya ingresado un número
+    if (consumoMensual === "" || consumoMensual <= 0) {
+        document.getElementById("resultado-simulacion").innerText = "Por favor, ingresa un consumo válido.";
+        return; // Detiene la función si no hay datos válidos
+    }
+
+    // 2. Aplicar una fórmula de simulación (Ejemplo hipotético)
+    // Supongamos que por cada 60 kWh de consumo al mes se necesita aproximadamente 1 panel de 400W
+    let panelesNecesarios = Math.ceil(consumoMensual / 60);
+
+    // 3. Mostrar el resultado en el párrafo correspondiente
+    document.getElementById("resultado-simulacion").innerText = 
+        `Para un consumo de ${consumoMensual} kWh, necesitas aproximadamente ${panelesNecesarios} paneles solares.`;
+}
+</script>
+    <div class="articulo-solar">
+
+    <h2>¿Qué hace que los paneles solares sean tan relevantes?</h2>
+    
+    <h3>Energía limpia y renovable</h3>
+    <p>Los paneles solares aprovechan la luz del sol, una fuente inagotable y completamente limpia. Esta tecnología convierte la radiación solar en electricidad sin generar emisiones contaminantes, lo que reduce nuestra dependencia de los combustibles fósiles y tiene un impacto directo en la lucha contra el cambio climático.</p>
+    
+    <h3>Reducción de la huella de carbono</h3>
+    <p>Generar electricidad con paneles solares significa evitar la liberación de grandes cantidades de dióxido de carbono y otros gases de efecto invernadero. Esto ayuda a mitigar el calentamiento global, un desafío que debemos enfrentar para asegurar la habitabilidad del planeta para las futuras generaciones. De hecho, organismos internacionales como el <a href="https://www.ipcc.ch/" target="_blank" rel="noopener"><strong>Panel Intergubernamental sobre el Cambio Climático (IPCC)</strong></a> destacan la transición hacia energías renovables como una de las acciones más efectivas para reducir las emisiones globales.</p>
+    
+    <h3>Ahorro a largo plazo</h3>
+    <p>Si bien la instalación de paneles solares puede requerir una inversión inicial considerable, los ahorros a largo plazo son significativos. Una vez instalados, los paneles solares generan energía de forma gratuita, lo que compensa rápidamente la inversión y reduce las facturas de electricidad de forma considerable.</p>
+    
+    <h3>Independencia energética y mayor resiliencia</h3>
+    <p>Al generar tu propia energía con paneles solares, reduces la dependencia de la red eléctrica convencional. Esto no solo proporciona estabilidad energética durante cortes de electricidad, sino que también te otorga un mayor control sobre el consumo y los costos energéticos.</p>
+    
+    <h3>Impulso a la economía y la innovación tecnológica</h3>
+    <p>El auge de la industria solar no solo tiene beneficios ambientales, sino que también estimula la economía y la investigación tecnológica. Invertir en energía solar crea empleos en el sector de las energías renovables y fomenta el desarrollo de nuevas tecnologías más eficientes y accesibles.</p>
+
+    <h2>¿Por qué deberíamos apostar por los paneles solares?</h2>
+    
+    <h3>Contribución a un futuro más sostenible</h3>
+    <p>Adoptar los paneles solares es una forma directa de participar en la transición hacia un futuro con menos emisiones y más resiliencia frente a los problemas climáticos. Cada instalación solar representa un paso hacia la sostenibilidad.</p>
+    
+    <h3>Beneficios económicos a largo plazo</h3>
+    <p>Los paneles solares tienen una vida útil de hasta 40 años, y el retorno de inversión se produce en aproximadamente 6 años. A partir de ese momento, las facturas de electricidad se reducen considerablemente. Además, en muchas regiones existen incentivos fiscales y subsidios que facilitan la inversión inicial.</p>
+    
+    <h3>Aumento del valor de la propiedad</h3>
+    <p>Las viviendas equipadas con paneles solares suelen aumentar su valor en el mercado inmobiliario. Los compradores valoran cada vez más los hogares que cuentan con energías renovables, pues los ven como una inversión a futuro.</p>
+    
+    <h3>Empoderamiento y participación en la transición energética</h3>
+    <p>Adoptar paneles solares no solo mejora la forma en que consumimos energía, sino que también se convierte en un acto de participación activa en la transición energética. Al hacerlo, cada hogar o empresa contribuye a un cambio global hacia un futuro más sostenible.</p>
+
+    <!-- Sección de conclusión y cierre llamativo -->
+    <div class="cta-solar">
+        <p>Los paneles solares no solo ofrecen una fuente de energía limpia y renovable, sino que también son una oportunidad para transformar nuestra relación con la energía. Su adopción proporciona autonomía y ahorro a nivel individual, mientras contribuye significativamente al bienestar del planeta.</p>
+        <p>Su relevancia no se limita a su capacidad para generar electricidad, sino a su potencial para cambiar la forma en que interactuamos con los recursos energéticos, abriendo las puertas a un futuro más limpio, sostenible y próspero para todos.</p>
+        
+    </div>
+
+</div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body> 
+</html>
